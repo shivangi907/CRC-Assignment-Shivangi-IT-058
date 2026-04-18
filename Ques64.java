@@ -1,0 +1,22 @@
+class Ques64 {
+    public static void main(String[] args) {
+        String str = "hello";
+        int[] freq = new int[256]; // for all ASCII characters
+
+        // count frequency
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            freq[ch]++;
+        }
+
+        // print frequency
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+
+            if (freq[ch] != 0) {
+                System.out.println(ch + " = " + freq[ch]);
+                freq[ch] = 0; // to avoid duplicate printing
+            }
+        }
+    }
+}
